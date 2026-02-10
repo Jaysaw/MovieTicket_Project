@@ -1,0 +1,156 @@
+.cinema-list {
+    position: relative;
+    padding: 2.5rem 2rem;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #020617);
+    color: white;
+    overflow: hidden;
+    animation: pageFade 0.8s ease forwards;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -20%;
+        z-index: 0;
+        pointer-events: none;
+        background-repeat: no-repeat;
+        animation: cinematicMove 30s linear infinite;
+    }
+
+    &::before {
+        background-image:
+            radial-gradient(circle at 20% 20%, rgba(255, 152, 0, 0.15), transparent 40%),
+            radial-gradient(circle at 80% 30%, rgba(0, 255, 255, 0.12), transparent 45%);
+    }
+
+    &::after {
+        background-image:
+            radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.08), transparent 50%);
+        animation-duration: 45s;
+    }
+
+    h2 {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-bottom: 0.6rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        animation: slideDown 0.7s ease forwards;
+        text-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+    }
+
+    p {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-bottom: 2.5rem;
+        font-size: 1rem;
+        color: #94a3b8;
+        animation: fadeUp 0.9s ease forwards;
+    }
+}
+
+
+
+.cinema-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.8rem;
+
+
+    >* {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+        animation: cardReveal 0.6s ease forwards;
+    }
+
+    >*:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    >*:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    >*:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    >*:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    >*:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+    >*:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+}
+
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cinematicMove {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(-5%, -8%, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
